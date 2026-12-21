@@ -4,6 +4,7 @@ The .noi file lets tests read progress without patching the running game.
 --all plays every order. The short run covers a case from each book.
 """
 from pathlib import Path
+import json
 import re
 import shutil
 import sys
@@ -161,7 +162,66 @@ walks={
 }
 
 
+courses = json.loads((folder/'tours.json').read_text())
+cartridge = rom.read_bytes()
+
+
+def workshop():
+    # Read just the five illustration rows from the actual CGB tile buffer.
+    return b''.join(bytes(gb.memory[0,0x8bf0+i*320:0x8bf0+i*320+224]) for i in range(5))
+
+
+def text_tiles():
+    return bytes(gb.memory[0,0x9200:0x9800])+bytes(gb.memory[1,0x8800:0x8a00])
+
+
+def journal_walk():
+    before=state()
+    press('start down down a')
+    frame('tours')
+    press('a a')
+    frame('controls')
+    press('355')
+    frame('spring')
+    # Automatic start, animation, pause, replay and station jumps.
+    phases=set()
+    for _ in range(10):
+        phases.add(workshop())
+        gb.tick(8,True)
+    assert len(phases)==4
+    press('start')
+    held=gb.screen.image.tobytes()
+    gb.tick(800,True)
+    assert gb.screen.image.tobytes()==held
+    press('a left')
+    assert gb.screen.image.tobytes()==held
+    press('down')
+    second=workshop()
+    assert second not in phases
+    press('a')
+    page=text_tiles()
+    press('select')
+    frame('batch')
+    assert page!=text_tiles()
+    press('select')
+    assert page==text_tiles()
+    press('b b')
+    assert state()==before
+    resume()
+    press('start down down a a a')
+    frame('bookmark')
+    press('a a')
+    assert workshop()==second and page==text_tiles()
+    press('up')
+    assert workshop() in phases
+    press('b b')
+    assert state()==before
+    print('Journal tour, animation, pause, batch, rewind and saved caption passed',flush=True)
+
+
 def academies():
+    assert len(courses)==15
+    stops_seen=0
     for guild,(room,npc) in enumerate([(0,'SOURCE'),(3,'CASK'),(5,'STEEP'),(2,'ENERGY'),(8,'CULTURE')]):
         ride(room)
         press(walks[npc])
@@ -170,14 +230,48 @@ def academies():
             press('a')
             if n==0: frame('source')
             choose(i)
-            if n==1: frame('juice')
+            if n==0: press('down a')  # Restart the bookmarked tour.
             press('a')
+            tour=courses[n]
+            art_ids=[int(a) for a in re.findall(r',\d+,(\d+),\{', (folder/f'walk{21+n}.c').read_text())]
+            assert len(art_ids)==len(tour['stops'])
+            for station,art in zip(tour['stops'],art_ids):
+                start=(36+art//3)*16384+art%3*4480
+                frames={cartridge[o:o+1120] for o in range(start,start+4480,1120)}
+                assert len(frames)==4
+                assert workshop() in frames,(tour['id'],station['stop'])
+                frame(tour['id']+'-'+station['stop'])
+                stops_seen+=1
+                if n==1 and stops_seen==9: frame('juice')
+                if full or n==7:
+                    for j,panel in enumerate(station['panels']):
+                        assert workshop() in frames,(n,station['stop'],j)
+                        if panel['title'] and j and not station['panels'][j-1]['title']:
+                            frame(tour['id']+'-'+station['stop']+'-gear')
+                        previous=text_tiles()
+                        if n==7:
+                            # The entire Tea course plays without any input.
+                            for _ in range(55):
+                                gb.tick(20,False)
+                                if previous!=text_tiles(): break
+                            gb.tick(20,True)
+                        else:
+                            press('a')
+                        assert previous!=text_tiles(),(n,station['stop'],j)
+                else:
+                    press('down')
+            press('a')
+            if n==0:
+                choose(0)
+                assert not state()[7]
+                press('a')
             choose((n+1)%3)
             press('a')
-            assert state()[7]+256*state()[8]==(2<<(n))-1, (n,state()[:10])
+            assert state()[7]+256*state()[8]==(2<<n)-1, (n,state()[:10])
             if n==14: frame('graduate')
             press('a')
-    print('All 15 academy stamps earned',flush=True)
+            print('Passed',tour['name'],flush=True)
+    print(stops_seen,'production stops and all 15 stamps passed',flush=True)
 
 
 def cases():
@@ -211,6 +305,7 @@ boot()
 try:
     play_story()
     resume()
+    journal_walk()
     academies()
     cases()
     resume()

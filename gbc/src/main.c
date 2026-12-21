@@ -1,3 +1,4 @@
+#include "tour.h"
 #include "game.h"
 
 Game game;
@@ -114,7 +115,7 @@ void main(void) {
         game.room=7; game.x=10; game.y=14;
         audio_mute(0);
         save();
-        note("The Cloudy Current",ROSE,"First day on campus! Walk to Mira under the gold mark. Press A nearby to talk.\nSTART book  SELECT map");
+        note("The Cloudy Current",ROSE,"Meet Mira at the gold ! and press A to talk.\n\nSTART   Academy tours\nSELECT  Campus map");
     }
     play();
 }

@@ -8,7 +8,7 @@ static const char * const details[]={
     "The lab overlooks the high bank.",
     "A cluster of grapes marks the old cellar. The brewery next door uses barley.",
     "A row of oak barrels lines the arch.",
-    "I'm Ines. Five guilds teach three walks each. Look for the tutors near the halls. Earn all 15 stamps for your cap!",
+    "I'm Ines. Open Academy tours with START or visit a guild tutor. Pass all 15 field checks to earn your cap!",
     "Soil streaks run from the citrus bed to the grate.",
     "Oil collects in a lemon's skin. Twist the peel for fragrance or press the pulp for a tart finish.",
     "Tea grows under glass.",

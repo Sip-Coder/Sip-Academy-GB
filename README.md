@@ -6,6 +6,8 @@
 
 Explore nine connected areas, investigate *The Cloudy Current*, earn all 15 academy stamps and solve Chef Leo's 60 mysteries. On GitHub, choose **Download raw file** to save `SipAcademy.gbc`. Press **Start** and look for Mira on Flower Bridge.
 
+Press **Start → Academy tours** from campus to follow any of the 15 drinks through production, distribution, retail and restaurant service. [Watch the Tea tour preview](gbc/tour.gif).
+
 ![Six screenshots from the Game Boy Color game](gbc/preview.png)
 
 ## Browser edition

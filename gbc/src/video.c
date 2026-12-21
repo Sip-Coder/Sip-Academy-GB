@@ -1,3 +1,5 @@
+#include "tour.h"
+#include "plates.h"
 #include "game.h"
 #include "areas.h"
 #include "type.h"
@@ -178,6 +180,7 @@ void header(const char *name) {
     band(0,16,20,2,2);
     band(0,3,1,13,3);
     band(19,3,1,13,3);
+    if (!name) return;
     center(8,name);
     if (strlen(name)<=21) {glyph(6,8,'+');glyph(149,8,'+');}
 }
@@ -216,4 +219,83 @@ void display(const char *foot) {
             move_sprite(i,72+(i/2)*8,45+(i%2)*16);
         }
     }
+}
+
+// Only the 14 x 5 workshop tiles change between frames. At CGB double
+// speed the five short transfers fit in one VBlank. All source tables
+// start on 16-byte boundaries, checked in tests/header.py.
+static const uint8_t *picture(uint8_t art,uint8_t phase) {
+    uint8_t bank=art/3;
+    SWITCH_ROM(36+bank);
+    return plates[bank]+((art%3)*4+phase)*1120u;
+}
+void tour_frame(uint8_t art,uint8_t phase) {
+    uint8_t old=CURRENT_BANK;
+    const uint8_t *src=picture(art,phase);
+    vsync();
+    for (uint8_t y=0;y<5;++y) {
+        dma(src,0x8800+63*16+y*320,14);
+        src+=224;
+    }
+    SWITCH_ROM(old);
+}
+void tour_end(void) {
+    vsync();
+    set_bkg_palette(6,1,colors+24);
+}
+
+// This code stays in bank zero while swapping course, art and journal banks.
+void tour_draw(uint8_t bank,const Course *c,Player *p) {
+    uint8_t old=CURRENT_BANK;
+    SWITCH_ROM(bank);
+    p->total=c->length;
+    if (p->page>=p->total) p->page=0;
+    uint8_t i=0;
+    while (i+1<c->count && c->stops[i+1].first<=p->page) ++i;
+    const Station *s=c->stops+i;
+    const Caption *a=c->pages+p->page;
+    p->previous=i?s[-1].first:0;
+    p->next=i+1<c->count?s[1].first:p->total;
+    p->art=s->art;
+    header(NULL);
+    line(6,3,c->name);
+    line(74,3,p->batch?"LOT":p->paused?"HOLD":"AUTO");
+    number(124,3,i+1);
+    line(136,3,"/");
+    number(142,3,c->count);
+    center(15,s->place);
+    band(0,3,20,5,2);
+    band(3,3,14,5,6);
+    // Number the captions within this stop, separate from the station count.
+    number(6,33,p->page-s->first+1);
+    line(9,41,"/");
+    number(6,49,p->next-s->first);
+    line(146,40,p->paused||p->batch?"=":">");
+    if (p->batch) {
+        band(1,8,18,1,4);
+        band(1,12,18,1,7);
+        line(11,65,"IN");
+        wrap(74,s->batch);
+        line(11,97,"OUT");
+        wrap(106,s->output);
+    } else {
+        uint8_t y=67;
+        if (a->rows) {
+            band(1,8,18,a->rows==1?2:3,4);
+            wrap(a->rows==1?69:67,a->title);
+            y=a->rows==1?81:91;
+        }
+        wrap(y,a->body);
+        p->duration=110+4u*(strlen(a->title)+strlen(a->body));
+    }
+    const uint8_t *src=picture(p->art,0);
+    for (uint8_t row=0;row<5;++row) {
+        memcpy(bits+63*16+row*320,src,224);
+        src+=224;
+    }
+    SWITCH_ROM(bank);
+    display(p->batch?"SELECT  Return   B  Exit":p->paused?"START Play   A Step  B Out":"A Next  START Hold  B Out");
+    vsync();
+    set_bkg_palette(6,1,s->palette);
+    SWITCH_ROM(old);
 }

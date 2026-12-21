@@ -1,5 +1,6 @@
 #pragma bank 3
 #include "game.h"
+#include "tour.h"
 
 typedef struct {const char *name,*tool,*batch,*question,*right,*other,*last,*why;} Lesson;
 #include "lessons.h"
@@ -36,16 +37,19 @@ void lesson(uint8_t guild) BANKED {
     uint8_t base=guild*3;
     header(guilds[guild]);
     stamp(guild_icons[guild]);
-    center(67,"Follow the batch");
+    static const uint8_t tutor_rooms[]={0,3,5,2,8};
+    center(67,rooms[tutor_rooms[guild]]);
     for (uint8_t i=0;i<3;++i) {
         uint8_t y=84+i*16;
         line(22,y,lessons[base+i].name);
-        if (game.badges&(1u<<(base+i))) line(116,y,"Done");
+        if (bookmark(base+i)) line(110,y,"Resume");
+        else if (game.badges&(1u<<(base+i))) line(116,y,"Done");
     }
-    display("A  Study     B  Return");
+    display("A Auto tour    B Return");
     uint8_t n=menu(84,3,0);
     if (n==NONE) return;
     n+=base;
+    if (!follow(n)) return;
     const Lesson *l=lessons+n;
     header(l->name);
     band(1,4,18,2,3);
@@ -53,12 +57,12 @@ void lesson(uint8_t guild) BANKED {
     wrap(55,l->batch);
     display("A  Field check   B  Exit");
     if (key()&J_B) return;
-    uint8_t result=quiz(l->name,l->question,l->right,l->other,l->last,(n+1)%3);
-    if (result==NONE) return;
-    if (!result) {
+    for (;;) {
+        uint8_t result=quiz(l->name,l->question,l->right,l->other,l->last,(n+1)%3);
+        if (result==NONE) return;
+        if (result) break;
         audio_fx(FX_WRONG);
-        message("Try the walk again",l->why);
-        return;
+        message("Review and retry",l->why);
     }
     uint8_t before=badge_count();
     game.badges|=1u<<n;
@@ -81,17 +85,18 @@ void lesson(uint8_t guild) BANKED {
     }
 }
 static void passport(void) {
-    header("Academy stamps");
+    header("Academy tours");
+    center(28,badge_count()==15?"Academy graduate":"Choose a guild");
     for (uint8_t i=0;i<5;++i) {
-        uint8_t row=4+i*2;
-        if (i%2==0) band(1,row,18,2,3);
-        line(16,row*8+4,guilds[i]);
+        uint8_t y=44+i*16;
+        if (!(i&1)) band(1,5+i*2,18,2,3);
+        line(22,y,guilds[i]);
         for (uint8_t j=0;j<3;++j)
-            line(90+18*j,row*8+4,(game.badges&(1u<<(i*3+j)))?"*":"-");
+            line(90+18*j,y,(game.badges&(1u<<(i*3+j)))?"*":"-");
     }
-    center(116,badge_count()==15?"Academy graduate":"Visit all five tutors");
-    display("A  Tutor list   B  Back");
-    if (key()&J_A) message("Find your tutor","Source - Source Hall\nCask - Cellar Arch\nSteep - Citrus Garden\nEnergy - Infusion Lab\nCulture - Terrace\n\nPass each field check to collect its stamp.");
+    display("A  Tours   B  Journal");
+    uint8_t pick=menu(44,5,0);
+    if (pick!=NONE) lesson(pick);
 }
 static void sunset(void) {
     header("Sunset spritz");
@@ -112,7 +117,7 @@ void journal(void) BANKED {
         center(28,game.active<60?"Chef's case":goals[game.stage]);
         line(21,44,game.active<60?"Current basket":(game.stage==COMPLETE?"Sunset recipe":"Story clue"));
         line(21,60,"Campus Loop");
-        line(21,76,"Stamps");
+        line(21,76,"Academy tours");
         number(104,76,badge_count());
         line(116,76,"/15");
         line(21,92,"Chef's cases");

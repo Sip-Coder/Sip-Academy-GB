@@ -20,6 +20,9 @@ if symbols.exists():
                if len(parts:=line.split())==3 and parts[0]=='DEF'}
     names = ['_cast','_stickers','_journal_map'] + [
         f'_area{i}{part}' for i in range(10) for part in ('map','attr','gfx')]
+    names += [n for n in address if n.startswith('_plates')]
+    for i in range(15):
+        assert address['_course'+str(i)] >> 16 == 21+i
     for name in names:
         assert address[name]%16 == 0, name
     assert address['s__HEAP_END'] < 0xdd00, 'Preserve stack space'
