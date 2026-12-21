@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#211e30">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Sip Academy · The Cloudy Current</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="icon" href="icon-192.png">
+  <link rel="stylesheet" href="console.css">
+</head>
+<body>
+<div id="viewport">
+<main id="shell" aria-label="Sip Academy handheld">
+  <div class="board" aria-hidden="true">
+    <svg width="100%" height="100%" viewBox="0 0 400 330" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <pattern id="pins" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M1 1h3v4H1z" fill="#b9a892"/></pattern>
+        <g id="chip"><rect x="-5" width="60" height="50" fill="url(#pins)"/><rect y="-5" width="50" height="60" fill="url(#pins)"/><rect width="50" height="50" fill="#0a0914" stroke="#585264" rx="3"/><circle cx="7" cy="7" r="2" fill="#696074"/></g>
+        <g id="part"><rect width="10" height="5" rx="1" fill="#b0a492"/><path d="M2 0h6v5H2z" fill="#28212c"/></g>
+        <g id="bank"><use href="#part"/><use href="#part" y="9"/><use href="#part" y="18"/><use href="#part" y="27"/></g>
+        <g id="via"><circle r="2.4" fill="#080914" stroke="#c6a77b" stroke-width="1.1"/></g>
+        <path id="trace" d="M-5 20h60l15 15h80l20 20v109l28 28v30l-10 10h-63l-14 14v54"/>
+        <path id="trunk" d="M395 28h-116l-6-6h-38l-22 22v83l-11 11v23l50 50h104l40 40"/>
+      </defs>
+      <g fill="none" stroke="#9a8c98" stroke-width="1">
+        <use href="#trace"/><use href="#trace" x="4" y="-4"/><use href="#trace" x="8" y="-8"/>
+        <use href="#trace" x="12" y="-12"/><use href="#trace" x="16" y="-16"/>
+        <use href="#trunk"/><use href="#trunk" x="4" y="4"/><use href="#trunk" x="8" y="8"/>
+        <use href="#trunk" x="12" y="12"/><use href="#trunk" x="16" y="16"/>
+        <path d="M11 245h59l14-14v-34m-73 54h63l16-16v-38m-79 60h66l19-19v-41M17 319l10-10h88l14-14h55l16-16v-36m187 72h-113l-12-12h-37l-23-23v-26m-11 61h-34l-11 11m48-10h22l14 14M12 77h119l24-24v-47m98 4v46l83 83v16"/>
+      </g>
+      <use href="#chip" x="174" y="64"/><use href="#chip" transform="translate(59 259) scale(.7)"/>
+      <use href="#chip" transform="translate(276 230) scale(.6)"/>
+      <use href="#bank" x="193" y="20"/><use href="#bank" x="188" y="128"/>
+      <use href="#bank" x="210" y="128"/><use href="#bank" x="178" y="188"/>
+      <use href="#bank" x="226" y="185"/><use href="#bank" x="38" y="215"/>
+      <use href="#bank" transform="translate(299 33) rotate(90)"/><use href="#bank" x="350" y="156"/>
+      <use href="#via" x="196" y="16"/><use href="#via" x="190" y="241"/><use href="#via" x="160" y="180"/>
+      <use href="#via" x="40" y="243"/><use href="#via" x="68" y="33"/><use href="#via" x="280" y="28"/>
+      <use href="#via" x="84" y="197"/><use href="#via" x="290" y="211"/><use href="#via" x="310" y="227"/>
+    </svg>
+  </div>
+  <i class="bolt tl"></i><i class="bolt tr"></i><i class="bolt bl"></i><i class="bolt br"></i>
+  <section class="bezel" aria-label="Display">
+    <div class="toolbar">
+      <span class="lamp">Power</span>
+      <button id="sound" aria-label="Mute audio" title="Sound (M)">
+        <svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="on" d="M16 8.5q3 3.5 0 7M19 5.5q5.5 6.5 0 13"/><path class="off" d="m16 9 6 6m0-6-6 6"/></svg>
+      </button>
+      <button id="pause" aria-label="Pause and show controls" title="Pause (Esc)">
+        <svg viewBox="0 0 24 24"><rect x="5" y="4" width="5" height="16" rx="1.6"/><rect x="14" y="4" width="5" height="16" rx="1.6"/></svg>
+      </button>
+    </div>
+    <div class="glass">
+      <canvas width="160" height="144" aria-label="Sip Academy game display"></canvas>
+      <div id="status" role="status">Starting…</div>
+    </div>
+    <div class="brand" aria-hidden="true">
+      <svg viewBox="0 0 26 22" fill="currentColor"><path d="M2 12h3V7h5V3h4v4h5v4h3v4h-4v3h-5v3h-3v-3H5v-3H2zm5 1v2h3v2h4v-2h3v-2zm12-9h3V1h2v3h2v2h-2v3h-2V6h-3z"/></svg>
+      <strong>SIP ACADEMY</strong>
+      <i></i><i></i><i></i><i></i><i></i><i></i>
+    </div>
+  </section>
+  <div class="pad" role="group" aria-label="Direction pad">
+    <svg class="cross" viewBox="0 0 160 160" aria-hidden="true">
+      <defs>
+        <linearGradient id="face" x2=".25" y2="1">
+          <stop stop-color="#e5d2ff"/><stop offset=".34" stop-color="#c7a9ee"/><stop offset=".72" stop-color="#b497df"/><stop offset="1" stop-color="#ac8bda"/>
+        </linearGradient>
+        <linearGradient id="edge" x2=".12" y2="1"><stop stop-color="#fff4ff"/><stop offset=".5" stop-color="#dac5f4"/><stop offset="1" stop-color="#8159aa"/></linearGradient>
+        <linearGradient id="dip" x2=".22" y2="1"><stop stop-color="#9374bb"/><stop offset="1" stop-color="#dcc1fe"/></linearGradient>
+        <path id="plus" d="M61 6h38q5 0 5 6v38q0 6 6 6h38q6 0 6 6v36q0 6-6 6h-38q-6 0-6 6v38q0 6-6 6H62q-6 0-6-6v-38q0-6-6-6H12q-6 0-6-6V62q0-6 6-6h38q6 0 6-6V12q0-6 5-6Z"/>
+      </defs>
+      <use href="#plus" fill="#4d3366" stroke="#49325b" stroke-width="5" y="5"/>
+      <use href="#plus" fill="#765291" stroke="#825caa" stroke-width="4" y="3"/>
+      <use href="#plus" fill="url(#face)" stroke="url(#edge)" stroke-width="3"/>
+      <circle cx="80" cy="81" r="18" fill="url(#dip)" stroke="#b49ad4" stroke-width="1"/>
+      <path fill="none" d="M63 85a17.6 17.6 0 0 0 34 0" stroke="#e1cdfb" stroke-width="1.5"/>
+      <g fill="#684e8e" stroke="#73568e" stroke-linejoin="round" stroke-width="2">
+        <path d="M72 31l8-9 8 9zM72 129l8 9 8-9zM31 72l-9 8 9 8zM129 72l9 8-9 8z"/>
+      </g>
+    </svg>
+    <button data-key="up" aria-label="Up"></button><button data-key="right" aria-label="Right"></button>
+    <button data-key="down" aria-label="Down"></button><button data-key="left" aria-label="Left"></button>
+  </div>
+  <div class="actions">
+    <button data-key="B" aria-label="B"><span>B</span></button>
+    <button data-key="A" aria-label="A"><span>A</span></button>
+  </div>
+  <button class="small" data-key="select"><span>Select</span></button>
+  <button class="small" data-key="start"><span>Start</span></button>
+  <div class="speaker" aria-hidden="true"></div>
+  <aside id="warning" hidden role="alert">Storage unavailable. Your journal may be lost when you close this app.</aside>
+</main>
+</div>
+<dialog id="guide" aria-labelledby="paused">
+  <h1 id="paused">Game paused</h1>
+  <p>On campus, press <b>Start</b> to save and open your journal. Choose <b>Academy tours</b> to follow a batch.</p>
+  <dl>
+    <dt>D-pad</dt><dd>Move or choose</dd>
+    <dt>A</dt><dd>Talk, inspect or confirm</dd>
+    <dt>B</dt><dd>Go back or hold to run</dd>
+    <dt>Select</dt><dd>Open the campus map</dd>
+  </dl>
+  <details><summary>Tour controls</summary><p>Start pauses the tour. Press A or Right for the next caption, Left to review, and Up or Down to change stations. Select compares inputs and outputs. B saves your place and exits.</p></details>
+  <details><summary>Keyboard shortcuts</summary><p>Use the arrow keys to move, Z for A, X for B, Enter for Start and Shift for Select. M toggles audio and Escape pauses or resumes.</p></details>
+  <details><summary>About this game</summary><p>Sip Academy · The Cloudy Current<br>Progress stays in this installation on this device.</p><p id="version"></p><p>Game Boy Color emulation by binjgb</p><pre><!-- license --></pre></details>
+  <button id="resume" autofocus>Resume</button>
+</dialog>
+<script src="binjgb.js"></script>
+<script src="cartridge.js"></script>
+<script src="player.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+/build/
+__pycache__/
+*.keystore
+*.jks
+*.apk
+*.aab
+*.ipa
+node_modules/
