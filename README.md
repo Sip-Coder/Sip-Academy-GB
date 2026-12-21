@@ -10,6 +10,12 @@ Press **Start → Academy tours** from campus to follow any of the 15 drinks thr
 
 ![Six screenshots from the Game Boy Color game](gbc/preview.png)
 
+## Phones and tablets
+
+[Play and build the phone edition](mobile/README.md) · [Android](mobile/android/README.md) · [iPhone and iPad](mobile/ios/README.md)
+
+The phone edition runs the same Game Boy Color cartridge with touch controls, sound, portrait and landscape layouts, and a local journal. Run `make -C mobile` to build the cartridge and phone player together. The player also works as an installable offline web app.
+
 ## Browser edition
 
 Standalone copy of Sip Academy from [Sip-Stack](https://github.com/Sip-Coder/Sip-Stack/tree/494d517f4c66e6936dc90d8fe090ec64ed30a6cc/docs/campus). The original game and assets are in `docs/campus`. Shared icons and Three.js are included locally.

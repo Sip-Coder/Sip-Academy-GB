@@ -1,0 +1,212 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		14C4E8D4A9BA4D2600000011 /* App.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14C4E8D4A9BA4D2600000001 /* App.swift */; };
+		14C4E8D4A9BA4D2600000012 /* BundledSite.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14C4E8D4A9BA4D2600000002 /* BundledSite.swift */; };
+		14C4E8D4A9BA4D2600000013 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 14C4E8D4A9BA4D2600000003 /* Assets.xcassets */; };
+		14C4E8D4A9BA4D2600000014 /* www in Resources */ = {isa = PBXBuildFile; fileRef = 14C4E8D4A9BA4D2600000004 /* www */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		14C4E8D4A9BA4D2600000001 /* App.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App.swift; sourceTree = "<group>"; };
+		14C4E8D4A9BA4D2600000002 /* BundledSite.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BundledSite.swift; sourceTree = "<group>"; };
+		14C4E8D4A9BA4D2600000003 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		14C4E8D4A9BA4D2600000004 /* www */ = {isa = PBXFileReference; lastKnownFileType = folder; name = www; path = ../build/www; sourceTree = "<group>"; };
+		14C4E8D4A9BA4D2600000005 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		14C4E8D4A9BA4D2600000006 /* SipAcademy.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SipAcademy.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		14C4E8D4A9BA4D2600000021 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		14C4E8D4A9BA4D2600000030 = {
+			isa = PBXGroup;
+			children = (
+				14C4E8D4A9BA4D2600000001 /* App.swift */,
+				14C4E8D4A9BA4D2600000002 /* BundledSite.swift */,
+				14C4E8D4A9BA4D2600000003 /* Assets.xcassets */,
+				14C4E8D4A9BA4D2600000004 /* www */,
+				14C4E8D4A9BA4D2600000005 /* Info.plist */,
+				14C4E8D4A9BA4D2600000031 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		14C4E8D4A9BA4D2600000031 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				14C4E8D4A9BA4D2600000006 /* SipAcademy.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		14C4E8D4A9BA4D2600000040 /* SipAcademy */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 14C4E8D4A9BA4D2600000061 /* Build configuration list for PBXNativeTarget "SipAcademy" */;
+			buildPhases = (
+				14C4E8D4A9BA4D2600000020 /* Sources */,
+				14C4E8D4A9BA4D2600000021 /* Frameworks */,
+				14C4E8D4A9BA4D2600000022 /* Resources */,
+			);
+			buildRules = ();
+			dependencies = ();
+			name = SipAcademy;
+			productName = SipAcademy;
+			productReference = 14C4E8D4A9BA4D2600000006 /* SipAcademy.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		14C4E8D4A9BA4D2600000041 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1500;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					14C4E8D4A9BA4D2600000040 = {CreatedOnToolsVersion = 15.0; };
+				};
+			};
+			buildConfigurationList = 14C4E8D4A9BA4D2600000060 /* Build configuration list for PBXProject "SipAcademy" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (en, Base,);
+			mainGroup = 14C4E8D4A9BA4D2600000030;
+			productRefGroup = 14C4E8D4A9BA4D2600000031 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				14C4E8D4A9BA4D2600000040 /* SipAcademy */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		14C4E8D4A9BA4D2600000022 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				14C4E8D4A9BA4D2600000013 /* Assets.xcassets in Resources */,
+				14C4E8D4A9BA4D2600000014 /* www in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		14C4E8D4A9BA4D2600000020 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				14C4E8D4A9BA4D2600000011 /* App.swift in Sources */,
+				14C4E8D4A9BA4D2600000012 /* BundledSite.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		14C4E8D4A9BA4D2600000050 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		14C4E8D4A9BA4D2600000051 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		14C4E8D4A9BA4D2600000052 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 2;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Info.plist;
+				MARKETING_VERSION = 0.2.0;
+				PRODUCT_BUNDLE_IDENTIFIER = app.sipacademy.pocket;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		14C4E8D4A9BA4D2600000053 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 2;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Info.plist;
+				MARKETING_VERSION = 0.2.0;
+				PRODUCT_BUNDLE_IDENTIFIER = app.sipacademy.pocket;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		14C4E8D4A9BA4D2600000060 /* Build configuration list for PBXProject "SipAcademy" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				14C4E8D4A9BA4D2600000050 /* Debug */,
+				14C4E8D4A9BA4D2600000051 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		14C4E8D4A9BA4D2600000061 /* Build configuration list for PBXNativeTarget "SipAcademy" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				14C4E8D4A9BA4D2600000052 /* Debug */,
+				14C4E8D4A9BA4D2600000053 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 14C4E8D4A9BA4D2600000041 /* Project object */;
+}
